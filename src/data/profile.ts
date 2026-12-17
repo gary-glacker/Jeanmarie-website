@@ -29,6 +29,7 @@ export interface CompanyLogo {
   initials: string
   from: string
   to: string
+  image?: string
 }
 
 export interface ExperienceItem {
@@ -49,10 +50,10 @@ export interface ExperienceItem {
 export const experiences: ExperienceItem[] = [
   {
     id: 'kwandacorporation',
-    role: 'Co-Founder ',
-    company: 'Kwanda Corporation ',
+    role: 'Co-Founder',
+    company: 'Kwanda Corporation',
     companyTag: 'Software Development',
-    period: '2023 – Present',
+    period: '2023 ? Present',
     location: 'Kigali, Rwanda',
     type: 'Entrepreneurship',
     summary:
@@ -64,14 +65,14 @@ export const experiences: ExperienceItem[] = [
     ],
     link: 'https://www.linkedin.com/company/kwanda-group',
     current: true,
-    logo: { initials: 'GN', from: '#6366f1', to: '#22d3ee' },
+    logo: { initials: 'KC', from: '#6366f1', to: '#22d3ee', image: '/images/kwanda-group-logo.webp' },
   },
   {
     id: 'unmute',
     role: 'Rwanda Nation Director',
     company: 'UNMUTE',
     companyTag: 'Community & Leadership',
-    period: 'Jul 2024 – Aug 2025',
+    period: 'Jul 2024 ? Aug 2025',
     location: 'Rwanda',
     type: 'Leadership',
     summary:
@@ -80,14 +81,14 @@ export const experiences: ExperienceItem[] = [
       'Represented UNMUTE nationally, coordinating programs with young leaders and creators.',
       'Empowered youth to explore technology, music, and innovation as career paths.',
     ],
-    logo: { initials: 'UM', from: '#a855f7', to: '#ec4899' },
+    logo: { initials: 'UM', from: '#a855f7', to: '#ec4899', image: '/images/logo-unmute.jpg' },
   },
   {
     id: 'unfounders',
     role: 'Ambassador',
     company: 'unfounders',
     companyTag: 'Community',
-    period: '2025 – Present',
+    period: '2025 ? Present',
     location: 'Remote',
     type: 'Community',
     summary:
@@ -96,14 +97,15 @@ export const experiences: ExperienceItem[] = [
       'Share and promote resources that help founders and developers turn ideas into products.',
       'Build bridges between the Rwandan tech ecosystem and the global startup community.',
     ],
-    logo: { initials: 'uf', from: '#f97316', to: '#facc15' },
+    link: 'https://unfounders.com',
+    logo: { initials: 'uf', from: '#f97316', to: '#facc15', image: '/images/unfounders-logo.webp' },
   },
   {
     id: 'nyas',
     role: 'Young Member',
     company: 'The New York Academy of Sciences',
     companyTag: 'Science & Learning',
-    period: '2023 – 2022',
+    period: '2022 ? 2023',
     location: 'Global',
     type: 'Membership',
     summary:
@@ -112,9 +114,9 @@ export const experiences: ExperienceItem[] = [
       'Engage with cutting-edge research in science and technology.',
       'Network with young professionals from around the world.',
     ],
-    logo: { initials: 'NY', from: '#3b82f6', to: '#f59e0b' },
+    link: 'https://www.nyas.org',
+    logo: { initials: 'NY', from: '#3b82f6', to: '#f59e0b', image: '/images/logo-nyas.jpg' },
   },
-  
 ]
 
 export type Project = {
@@ -126,8 +128,9 @@ export type Project = {
   link?: string
   category: string
   featured?: boolean
+  icon?: string
+  platform?: 'Web' | 'Mobile' | 'Desktop' | 'Cross-platform'
 }
-
 
 export const projects: Project[] = [
   {
@@ -135,77 +138,91 @@ export const projects: Project[] = [
     name: 'Kwanda Corporation',
     tagline: 'Company product & service site',
     description:
-      'The digital home of Kwanda Corporation’s product and service offerings — built with a modern TypeScript stack to showcase what the company does: web, mobile, design, and photography.',
+      'The digital home of Kwanda Corporation ? showcasing web, mobile, design, and digital services built for businesses across Rwanda and beyond.',
     tech: ['TypeScript', 'React', 'Frontend'],
     link: 'https://www.kwandacorporation.org',
     category: 'Business',
     featured: true,
+    icon: 'building',
+    platform: 'Web',
   },
   {
     id: 'eduresource',
     name: 'EduResource Rwanda',
     tagline: 'Open education for every Rwandan student',
     description:
-      'An education platform helping students in Rwanda access the study resources they need — from lower secondary through upper secondary education, aligned with national education curricula and learning standards.',
+      'An education platform helping Rwandan students access study resources aligned with national curricula, from lower to upper secondary.',
     tech: ['React', 'CSS', 'EdTech'],
     link: 'https://eduresource.netlify.app/',
     category: 'EdTech',
     featured: true,
+    icon: 'book',
+    platform: 'Web',
   },
   {
     id: 'mc-paradise-apartment',
     name: 'MC Paradise Apartment',
     tagline: 'Modern apartment booking & property management',
     description:
-      'A digital apartment management and booking platform designed to simplify property operations, tenant management, accommodation reservations, and customer experiences. Bringing apartment administration, tenant services, booking management, and property operations into one connected system.',
+      'A digital platform for apartment bookings, tenant services, and property operations ? bringing management into one connected system.',
     tech: ['React', 'Node.js', 'MongoDB', 'Tailwind CSS'],
     link: 'https://mcparadiseapartment.com',
     category: 'Real Estate',
     featured: true,
-  },
-  {
-    id: 'katisha',
-    name: 'Katisha',
-    tagline: 'Smart digital bus ticketing & travel platform',
-    description:
-      'A digital transportation platform designed to make bus travel easier and more accessible. Connecting passengers with transport services through convenient route discovery, online ticket booking, and digital travel management, with a vision of transforming public transportation across East Africa.',
-    tech: ['Flutter', 'Dart', 'API Integration', 'Mobile Development'],
-    category: 'Transportation',
-    featured: true,
-  },
-  {
-    id: 'vaigyanikinda',
-    name: 'Vaigyanikinda',
-    tagline: 'Education platform & innovation platform',
-    description:
-      'A technology-focused digital platform developed to support innovation, learning, and access to technical knowledge. Showcasing modern software engineering and the application of digital solutions to real-world challenges.',
-    tech: ['React', 'TypeScript', 'Web Development'],
-    link: 'https://www.vaigyaanikindia.com',
-    category: 'Technology',
-    featured: true,
+    icon: 'home',
+    platform: 'Web',
   },
   {
     id: 'katisha-today',
     name: 'Katisha.today',
     tagline: 'Official digital platform for Katisha',
     description:
-      'The official web platform for Katisha, bringing digital bus ticket booking and transportation services closer to customers. Designed to provide an accessible online experience for discovering travel options, connecting with transport services, and managing journeys.',
-    tech: ['React', 'TypeScript', 'Web Development', 'API Integration'],
+      'The official web platform for Katisha, making bus ticket booking and travel discovery accessible online for customers across East Africa.',
+    tech: ['React', 'TypeScript', 'API Integration'],
     link: 'https://katisha.today',
     category: 'Transportation',
     featured: true,
+    icon: 'globe',
+    platform: 'Web',
+  },
+  {
+    id: 'vaigyanikinda',
+    name: 'Vaigyanikinda',
+    tagline: 'Education platform & innovation platform',
+    description:
+      'A technology-focused platform supporting innovation, learning, and access to technical knowledge through practical digital solutions.',
+    tech: ['React', 'TypeScript', 'Web Development'],
+    link: 'https://www.vaigyaanikindia.com',
+    category: 'Technology',
+    featured: true,
+    icon: 'lightbulb',
+    platform: 'Web',
   },
   {
     id: 'gs-des-parents',
     name: 'GS des Parents',
     tagline: 'School website & digital communication platform',
     description:
-      'A digital platform developed to strengthen the online presence of GS des Parents and improve communication between the school, students, parents, and the wider community. Providing an organized online space to showcase school information, educational activities, announcements, and institutional services.',
+      'A school website strengthening communication between GS des Parents, students, parents, and the community with organized information and announcements.',
     tech: ['React', 'TypeScript', 'Web Development'],
     link: 'https://www.gsphuye.com',
     category: 'Education',
     featured: true,
-  }
+    icon: 'school',
+    platform: 'Web',
+  },
+  {
+    id: 'katisha-desktop',
+    name: 'Katisha Desktop',
+    tagline: 'Desktop companion for transport operations',
+    description:
+      'A Flutter desktop application for managing Katisha transport operations, giving operators a fast native experience on Windows and desktop environments.',
+    tech: ['Flutter', 'Dart', 'Desktop'],
+    category: 'Transportation',
+    featured: true,
+    icon: 'desktop',
+    platform: 'Desktop',
+  },
 ];
 
 export type SkillGroup = {
@@ -219,6 +236,11 @@ export const skillGroups: SkillGroup[] = [
     title: 'Frontend',
     blurb: 'Interfaces people love',
     skills: ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'React', 'Responsive Design'],
+  },
+  {
+    title: 'Mobile & Desktop',
+    blurb: 'Apps beyond the browser',
+    skills: ['Flutter', 'Dart', 'Android', 'Desktop Apps', 'Cross-platform'],
   },
   {
     title: 'Backend & Data',
@@ -243,8 +265,8 @@ export interface Stat {
 }
 
 export const stats: Stat[] = [
-  { value: '5+', label: 'Years Experience' },
-  { value: '19+', label: 'Projects Built' },
+  { value: '3+', label: 'Years Experience' },
+  { value: '5+', label: 'Projects Built' },
   { value: '2', label: 'Companies Founded' },
   { value: '3+', label: 'Leadership Roles' },
 ]

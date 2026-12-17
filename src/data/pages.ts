@@ -10,11 +10,27 @@ export type Block =
   | { type: 'facts'; items: { value: string; label: string }[] }
   | {
       type: 'timeline'
-      items: { time: string; title: string; org?: string; description: string }[]
+      items: {
+        time: string
+        title: string
+        org?: string
+        description: string
+        logo?: string
+        logoAlt?: string
+        href?: string
+      }[]
     }
   | {
       type: 'cards'
-      items: { tag?: string; title: string; description: string; meta?: string; href?: string }[]
+      items: {
+        tag?: string
+        title: string
+        description: string
+        meta?: string
+        href?: string
+        icon?: string
+        platform?: string
+      }[]
     }
   | { type: 'tags'; groups: { title: string; items: string[] }[] }
   | { type: 'quotes'; items: { quote: string; author: string; context?: string }[] }
@@ -56,14 +72,19 @@ const projectCards = projects.map((p) => ({
   tag: p.tagline,
   title: p.name,
   description: p.description,
-  meta: [p.category, ...p.tech].join(' · '),
+  meta: [p.category, p.platform, ...p.tech].filter(Boolean).join(' ? '),
   href: p.link,
+  icon: p.icon,
+  platform: p.platform,
 }))
 const journey = experiences.map((e) => ({
   time: e.period,
   title: e.role,
   org: e.company,
   description: e.summary,
+  logo: e.logo.image,
+  logoAlt: `${e.company} logo`,
+  href: e.link,
 }))
 const skillTagGroups = skillGroups.map((g) => ({ title: g.title, items: g.skills }))
 
@@ -233,7 +254,7 @@ export const personalPage: PageConfig = {
             { label: 'Email me', href: `mailto:${site.email}`, primary: true },
             { label: 'Connect on LinkedIn', href: site.linkedin, external: true },
             { label: 'GitHub', href: site.github, external: true },
-            { label: 'Visit GN IntelleX', href: site.companyUrl, external: true },
+            { label: 'Visit Kwanda Corporation', href: site.companyUrl, external: true },
           ],
         },
       ],

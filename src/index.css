@@ -676,6 +676,35 @@ p {
   box-shadow: 0 0 0 5px var(--ink);
 }
 
+.timeline-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 8px;
+}
+
+.timeline-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.timeline-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.timeline-head-text { min-width: 0; }
+
 .timeline time {
   display: inline-block;
   margin-bottom: 6px;
@@ -690,6 +719,19 @@ p {
   margin: 0 0 6px;
   color: var(--text);
   font: 400 27px/1.2 var(--serif);
+}
+
+.timeline-org {
+  color: var(--accent);
+}
+
+a.timeline-org {
+  text-decoration: none;
+  border-bottom: 1px solid rgba(204, 216, 247, 0.35);
+}
+
+a.timeline-org:hover {
+  color: var(--accent-2);
 }
 
 .timeline p {
@@ -720,6 +762,50 @@ p {
   transform-style: preserve-3d;
 }
 
+.card-project {
+  padding: 0;
+  overflow: hidden;
+}
+
+.card-body {
+  padding: 24px 24px 24px;
+}
+
+.card-topline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(204, 216, 247, 0.08);
+  border: 1px solid rgba(204, 216, 247, 0.18);
+  color: var(--accent);
+  flex: 0 0 44px;
+}
+
+.platform-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(204, 216, 247, 0.1);
+  border: 1px solid rgba(204, 216, 247, 0.22);
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
 .card h3 {
   margin: 0 0 8px;
   color: var(--text);
@@ -733,7 +819,7 @@ p {
 
 .card small {
   display: block;
-  margin-bottom: 10px;
+  margin: 0;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.13em;
@@ -751,10 +837,18 @@ p {
 
 .card-arrow {
   position: absolute;
-  top: 22px;
-  right: 24px;
+  top: 18px;
+  right: 18px;
+  z-index: 2;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(12,10,13,0.55);
+  border: 1px solid var(--line-2);
   color: var(--accent);
-  font-size: 19px;
+  font-size: 17px;
   opacity: 0;
   transform: translate(-6px, 6px);
   transition: opacity 0.25s, transform 0.25s;
@@ -872,6 +966,17 @@ blockquote cite {
   flex-wrap: wrap;
   gap: 12px;
   margin-top: 26px;
+}
+
+.btn-support {
+  border-color: rgba(255, 221, 0, 0.45);
+  color: #ffe68a;
+  background: rgba(255, 221, 0, 0.06);
+}
+
+.btn-support:hover {
+  background: rgba(255, 221, 0, 0.12);
+  box-shadow: none;
 }
 
 .availability {

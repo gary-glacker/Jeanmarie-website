@@ -1,4 +1,5 @@
 import type { Block } from '../data/pages'
+import { Icon } from './Icon'
 import { Reveal } from './Reveal'
 
 export function Blocks({ blocks }: { blocks: Block[] }) {
@@ -40,12 +41,32 @@ function BlockView({ block }: { block: Block }) {
         <Reveal>
           <ol className="timeline">
             {block.items.map((item, i) => (
-              <li key={i}>
-                <time>{item.time}</time>
-                <h3>
-                  {item.title}
-                  {item.org ? ` — ${item.org}` : ''}
-                </h3>
+              <li key={i} className="timeline-item">
+                <div className="timeline-head">
+                  {item.logo && (
+                    <span className="timeline-logo" aria-hidden="true">
+                      <img src={item.logo} alt={item.logoAlt ?? ''} loading="lazy" />
+                    </span>
+                  )}
+                  <div className="timeline-head-text">
+                    <time>{item.time}</time>
+                    <h3>
+                      {item.title}
+                      {item.org ? (
+                        <>
+                          {' ? '}
+                          {item.href ? (
+                            <a className="timeline-org" href={item.href} target="_blank" rel="noopener noreferrer">
+                              {item.org}
+                            </a>
+                          ) : (
+                            <span className="timeline-org">{item.org}</span>
+                          )}
+                        </>
+                      ) : null}
+                    </h3>
+                  </div>
+                </div>
                 <p>{item.description}</p>
               </li>
             ))}
@@ -59,27 +80,33 @@ function BlockView({ block }: { block: Block }) {
           {block.items.map((card, i) => {
             const inner = (
               <>
-                {card.tag && <small>{card.tag}</small>}
-                <h3>{card.title}</h3>
-                <p>{card.description}</p>
-                {card.meta && <span className="card-meta">{card.meta}</span>}
+                <div className="card-body">
+                  <div className="card-topline">
+                    <span className="card-icon" aria-hidden="true">
+                      <Icon name={card.icon ?? 'code'} size={22} />
+                    </span>
+                    {card.platform && <span className="platform-pill">{card.platform}</span>}
+                    {card.tag && <small>{card.tag}</small>}
+                  </div>
+                  <h3>{card.title}</h3>
+                  <p>{card.description}</p>
+                  {card.meta && <span className="card-meta">{card.meta}</span>}
+                </div>
               </>
             )
             return card.href ? (
               <a
-                className="card reveal"
+                className="card card-project reveal"
                 key={i}
                 href={card.href}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <span className="card-arrow" aria-hidden="true">
-                  ↗
-                </span>
+                <span className="card-arrow" aria-hidden="true">?</span>
                 {inner}
               </a>
             ) : (
-              <div className="card reveal" key={i}>
+              <div className="card card-project reveal" key={i}>
                 {inner}
               </div>
             )
@@ -149,18 +176,21 @@ function BlockView({ block }: { block: Block }) {
     case 'actions':
       return (
         <Reveal className="actions">
-          {block.items.map((action, i) => (
-            <a
-              key={i}
-              className={`btn${action.primary ? '' : ' btn-ghost'}`}
-              href={action.href}
-              target={action.external ? '_blank' : undefined}
-              rel={action.external ? 'noopener noreferrer' : undefined}
-            >
-              {action.label}
-              {action.external && <span aria-hidden="true"> ↗</span>}
-            </a>
-          ))}
+          {block.items.map((action, i) => {
+            const isSupport = /buy me a coffee|support/i.test(action.label) || /buymeacoffee\.com/i.test(action.href)
+            return (
+              <a
+                key={i}
+                className={`btn${action.primary ? '' : ' btn-ghost'}${isSupport ? ' btn-support' : ''}`}
+                href={action.href}
+                target={action.external ? '_blank' : undefined}
+                rel={action.external ? 'noopener noreferrer' : undefined}
+              >
+                {action.label}
+                {action.external && <span aria-hidden="true"> ?</span>}
+              </a>
+            )
+          })}
         </Reveal>
       )
 
